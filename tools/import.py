@@ -247,6 +247,18 @@ def parse_tg(src):
             lines.append(EMPTY_TAG.sub("", line).strip())
         lines.append("")
 
+    return assemble(src, lines, date, cover_url, f"https://t.me/creanotes/{src['posts'][0]}")
+
+
+def parse_local(src):
+    """Надиханка з локального текстового файлу (data/texts/<slug>.txt): вступ, далі «1. Питання?» і відповідь.
+    Абзаци — через порожній рядок. Дата й обкладинка — з полів date і cover у data/sources.json."""
+    text = (ROOT / src["file"]).read_text("utf-8")
+    lines = [html.escape(l.rstrip(), quote=False) for l in text.split("\n")]
+    return assemble(src, lines, src.get("date", ""), "", src.get("source", ""))
+
+
+def assemble(src, lines, date, cover_url, source):
     intro, answers, asked = [], [], []
     current, para = intro, []
 
@@ -279,7 +291,7 @@ def parse_tg(src):
         "role": src.get("role", ""),
         "date": date,
         "cover": src.get("cover") or save_cover(cover_url, src["slug"]),
-        "source": f"https://t.me/creanotes/{src['posts'][0]}",
+        "source": source,
         "intro": paragraphs_html(src["intro"]) if src.get("intro") else "".join(intro),
         "asked": asked,
         "answers": ["".join(a) for a in answers],
@@ -291,7 +303,7 @@ def build():
     guests = []
     for src in sources:
         print(f"→ {src['name']}")
-        guests.append(parse_tg(src) if "posts" in src else parse(src))
+        guests.append(parse_tg(src) if "posts" in src else parse_local(src) if "file" in src else parse(src))
     guests.sort(key=lambda g: g["date"], reverse=True)
     payload = json.dumps({"questions": QUESTIONS, "guests": guests}, ensure_ascii=False, indent=1)
     OUT.write_text("// Згенеровано tools/import.py — не редагуйте вручну.\nwindow.NADYHANKY = " + payload + ";\n", "utf-8")

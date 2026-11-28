@@ -213,5 +213,13 @@
     "slug": "marho-hariazha",
     "name": "Марго Гаряжа",
     "role": "Незалежна артдиректорка, head of design у Restart.Ukraine"
+  },
+  {
+    "file": "data/texts/oksana-honchar.txt",
+    "slug": "oksana-honchar",
+    "name": "Оксана Гончар",
+    "role": "Креативна директорка [isdgroup], викладачка RUUUSH",
+    "date": "2026-11-29",
+    "cover": "assets/covers/oksana-honchar.jpg"
   }
 ]
