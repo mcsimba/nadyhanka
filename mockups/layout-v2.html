@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Надиханки — макет v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--paper:#f6f1e7;--yellow:#ffd23f;--red:#e63b2e;--blue:#2b59c3;--muted:#6b665c}
+*{box-sizing:border-box}body{margin:0;background:#e9e4da;font-family:Inter,sans-serif;color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 16px 80px}
+.note{background:#fff;border-left:4px solid var(--blue);padding:14px 18px;margin:0 0 20px;font-size:15px;line-height:1.5}
+.label{font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:48px 0 10px}
+.frame{background:var(--paper);border:2px solid var(--ink);border-radius:6px;overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
+nav{display:flex;align-items:center;gap:24px;padding:16px 28px;border-bottom:2px solid var(--ink)}
+.logo{font:800 22px Unbounded;letter-spacing:-.02em}.logo span{background:var(--yellow);padding:0 6px}
+nav a{font-weight:500;color:var(--ink);text-decoration:none}nav a.on{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}nav .sp{flex:1}
+.search{border:2px solid var(--ink);border-radius:30px;padding:8px 16px;width:200px;color:var(--muted);font-size:14px}
+.chan{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:30px;padding:4px 14px 4px 4px;font-weight:600;font-size:14px;background:#fff;color:var(--ink);text-decoration:none}
+.chan img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid #ccc}
+.hero{padding:44px 28px 32px;display:flex;gap:32px;align-items:flex-end;flex-wrap:wrap}
+.hero h1{font:800 clamp(32px,5.5vw,60px)/1.02 Unbounded;margin:0;letter-spacing:-.03em;flex:1 1 520px}
+.hero h1 em{font-style:normal;background:var(--yellow);padding:0 8px}
+.hero .side{flex:0 1 300px;font-size:15px;line-height:1.5}
+.bigchan{display:flex;align-items:center;gap:12px;margin-top:14px;text-decoration:none;color:var(--ink)}
+.bigchan img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--ink)}
+.bigchan b{display:block;font:800 15px Unbounded}.bigchan small{color:var(--blue);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;padding:0 28px 36px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-bottom:2px solid var(--ink)}
+.card .b{padding:14px 16px 18px}.card h3{font:800 18px/1.15 Unbounded;margin:0 0 6px}.card p{margin:0;font-size:14px;color:var(--muted);line-height:1.4}
+.card .d{font-size:12px;margin-top:10px;font-weight:600}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:860px){.split{grid-template-columns:1fr}}
+.cap{font-size:14px;color:var(--muted);margin:0 0 12px}
+.qn{display:inline-block;background:var(--yellow);border:2px solid var(--ink);font:800 13px Unbounded;padding:2px 8px;margin-bottom:8px}
+.qlist{padding:24px}.qlist h2,.qpage h2{font:800 22px/1.2 Unbounded;margin:0 0 14px}
+.qrow{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #d8d1c3;font-size:15px}
+.qrow b{font:800 14px Unbounded;width:30px}.qrow .c{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.qpage{padding:24px}
+.ans{display:flex;gap:12px;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:14px;margin-bottom:12px;font-size:14px;line-height:1.5}
+.ans img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--ink);flex:none}
+.ans .more{display:block;margin-top:6px;font-weight:600;font-size:13px;color:var(--blue)}
+footer{display:flex;align-items:center;gap:12px;padding:18px 28px;border-top:2px solid var(--ink);font-size:14px}
+</style></head><body><div class="wrap">
+
+<div class="note"><b>Макет v2.</b> Теги прибрали, новий заголовок, канал «Нотатки креадира» з аватаркою в шапці, в першому екрані й у футері, відповіді інших тільки через розділ «Питання» (варіант B).</div>
+
+<div class="label">Головна</div>
+<div class="frame">
+<nav><div class="logo"><span>#надиханка</span></div><a href="#" class="on">Гості</a><a href="#">Питання</a><a href="#">Про рубрику</a><div class="sp"></div><div class="search">Пошук за іменем…</div>
+<a class="chan" href="https://t.me/creanotes"><img src="creanotes-avatar.jpg">Нотатки креадира</a></nav>
+<div class="hero"><h1>10 питань людям, <em>що надихають</em></h1>
+<div class="side">Розмови з людьми з української маркетингової і креативної індустрії про книги, звички, рішення і те, що повертає енергію.
+<a class="bigchan" href="https://t.me/creanotes"><img src="creanotes-avatar.jpg"><span><b>Нотатки креадира</b><small>t.me/creanotes →</small></span></a></div></div>
+<div class="grid">
+ <div class="card"><img src="https://i.pinimg.com/736x/e3/7d/b6/e37db61509c0f6649cf549e62082de78.jpg"><div class="b"><h3>Максим Лесняк</h3><p>Дизайнер, артдиректор, засновник Dozen, дизайн-директор Суспільного</p><div class="d">1 листопада 2026</div></div></div>
+ <div class="card"><img src="https://i.pinimg.com/736x/a0/17/b0/a017b095342ec4a662ce1767b17ce3f1.jpg"><div class="b"><h3>Олена Цисар</h3><p>Експертка з клієнтського досвіду, партнерка 4Service Group</p><div class="d">17 жовтня 2026</div></div></div>
+ <div class="card"><img src="https://i.postimg.cc/K8ZNNkQZ/B03A0570-F3EB-434C-B96E-D6DDEF625CB6.png"><div class="b"><h3>Артем Вусик</h3><p>Опис гостя</p><div class="d">4 жовтня 2026</div></div></div>
+</div>
+<footer><img src="creanotes-avatar.jpg" style="width:36px;height:36px;border-radius:50%;border:2px solid var(--ink)">#надиханка — рубрика каналу <a href="https://t.me/creanotes" style="color:var(--ink);font-weight:600">«Нотатки креадира»</a></footer>
+</div>
+
+<div class="label">Розділ «Питання»</div>
+<div class="split">
+ <div><p class="cap">Список 10 питань: вхід у розділ.</p>
+  <div class="frame qlist"><h2>10 питань</h2>
+   <div class="qrow"><b>01</b>Які 1–3 книги найбільше вплинули на тебе?<span class="c">3 відповіді</span></div>
+   <div class="qrow"><b>02</b>У кого ти чомусь навчився за останній рік?<span class="c">3 відповіді</span></div>
+   <div class="qrow"><b>03</b>Яка в тебе найдивніша звичка?<span class="c">3 відповіді</span></div>
+   <div class="qrow"><b>04</b>Яке рішення суттєво змінило твоє життя?<span class="c">3 відповіді</span></div>
+   <div class="qrow"><b>05</b>Що допомагає тримати фокус на головному?<span class="c">3 відповіді</span></div>
+   <div class="qrow" style="border:0;color:var(--muted)">… ще 5</div>
+  </div></div>
+ <div><p class="cap">Сторінка одного питання: відповіді всіх, клік веде в повну надиханку людини.</p>
+  <div class="frame qpage"><span class="qn">01</span><h2>Які 1–3 книги найбільше вплинули на тебе?</h2>
+   <div class="ans"><img src="https://i.pinimg.com/736x/e3/7d/b6/e37db61509c0f6649cf549e62082de78.jpg"><div><b>Максим Лесняк</b><br>…А от книжка, яка найбільше вплинула на мене особисто, — це «Робінзон Крузо» Даніеля Дефо. Я прочитав її років у сім, і після цього почав дуже багато читати.<span class="more">Уся надиханка Максима →</span></div></div>
+   <div class="ans"><img src="https://i.pinimg.com/736x/a0/17/b0/a017b095342ec4a662ce1767b17ce3f1.jpg"><div><b>Олена Цисар</b><br>Рохінтон Містрі, «A fine balance». Для мене це книга про тонкий баланс системи, де кожен елемент грає критичну роль…<span class="more">Уся надиханка Олени →</span></div></div>
+   <div class="ans"><img src="https://i.postimg.cc/K8ZNNkQZ/B03A0570-F3EB-434C-B96E-D6DDEF625CB6.png"><div><b>Артем Вусик</b><br>Ще в школі мене зачепила трійка Кафка, Гоголь, Шекспір…<span class="more">Уся надиханка Артема →</span></div></div>
+  </div></div>
+</div>
+</div></body></html>

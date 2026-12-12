@@ -221,5 +221,14 @@
     "role": "Креативна директорка [isdgroup], викладачка RUUUSH",
     "date": "2026-11-29",
     "cover": "assets/covers/oksana-honchar.jpg"
+  },
+  {
+    "file": "data/texts/hamlet-zinkivskyi.txt",
+    "slug": "hamlet-zinkivskyi",
+    "name": "Гамлет Зіньковський",
+    "short": "Гамлет",
+    "role": "Художник, стріт-арт митець, автор проєкту «365»",
+    "date": "2026-12-13",
+    "cover": "assets/covers/hamlet-zinkivskyi.jpg"
   }
 ]

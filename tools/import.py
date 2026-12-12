@@ -252,9 +252,10 @@ def parse_tg(src):
 
 def parse_local(src):
     """Надиханка з локального текстового файлу (data/texts/<slug>.txt): вступ, далі «1. Питання?» і відповідь.
-    Абзаци — через порожній рядок. Дата й обкладинка — з полів date і cover у data/sources.json."""
+    Абзаци — через порожній рядок, посилання — [текст](https://…). Дата й обкладинка — з полів date і cover у data/sources.json."""
     text = (ROOT / src["file"]).read_text("utf-8")
-    lines = [html.escape(l.rstrip(), quote=False) for l in text.split("\n")]
+    link = lambda l: re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', l)
+    lines = [link(html.escape(l.rstrip(), quote=False)) for l in text.split("\n")]
     return assemble(src, lines, src.get("date", ""), "", src.get("source", ""))
 
 

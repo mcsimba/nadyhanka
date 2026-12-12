@@ -8,6 +8,14 @@
   if (WEB) (DATA.guests || []).forEach(function (g) {
     if (g.cover && !/^(\/|https?:)/.test(g.cover)) g.cover = "/" + g.cover;
   });
+  // Відносні шляхи assets/… ламаються на адресах /g/<slug>/ — робимо їх від кореня.
+  function rootSrc(root) {
+    if (!WEB) return;
+    root.querySelectorAll('img[src^="assets/"]').forEach(function (img) {
+      img.setAttribute("src", "/" + img.getAttribute("src"));
+    });
+  }
+  rootSrc(document);
   var Q = DATA.questions;
   var G = DATA.guests; // відсортовані від нових до старих
   var app = document.getElementById("app");
@@ -322,6 +330,7 @@
   }
 
   function markNav(page) {
+    rootSrc(app);
     // футер про рубрику не потрібен на особистій сторінці
     document.body.classList.toggle("page-me", page === "me");
     document.querySelectorAll("[data-nav]").forEach(function (a) {
